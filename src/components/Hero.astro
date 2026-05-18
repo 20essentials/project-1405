@@ -22,16 +22,35 @@
 
   .am-nav {
     width: fit-content;
+    anchor-name: --reference;
     padding: 0.4vmax;
     border-radius: 0.8vmax;
-    corner-shape: squircle;
+    /* corner-shape: squircle; */
     background-color: #fff4;
     backdrop-filter: blur(8px);
     display: flex;
 
+    &::after {
+      content: '';
+      position-anchor: --reference;
+      display: flex;
+      background-color: orange;
+      position: absolute;
+      top: calc(anchor(bottom) - 20px);
+      bottom: anchor(bottom);
+      left: anchor(left);
+      right: anchor(right);
+      z-index: -1;
+    }
+
     .am-anchor {
-      padding: 0.4vmax;
+      padding: 0.4vmax 0.7vmax;
       text-decoration: none;
+      font-size: 1.3vmax;
+
+      &:hover {
+        anchor-name: --reference;
+      }
     }
   }
 </style>
