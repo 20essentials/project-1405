@@ -11,7 +11,7 @@
 <style>
   .am-section {
     --url: url('/assets/am-bg.avif');
-     width: 100%;
+    width: 100%;
     height: 100vh;
     background-image: var(--url);
     background-attachment: fixed;
@@ -25,6 +25,7 @@
   .am-nav {
     width: fit-content;
     anchor-name: --reference;
+    anchor-scope: --reference;
     padding: 0.4vmax;
     border-radius: 0.8vmax;
     corner-shape: squircle;
@@ -32,19 +33,23 @@
     backdrop-filter: blur(8px);
     display: flex;
 
+    &:has(.am-anchor:hover)::after {
+      top: calc(anchor(bottom) - 2.3vmax);
+      bottom: anchor(bottom);
+      left: anchor(left);
+      right: anchor(right);
+    }
+
     &::after {
       content: '';
       position-anchor: --reference;
       display: flex;
       background-image: var(--url);
       background-attachment: fixed;
+      background-size: cover;
       border-radius: inherit;
       corner-shape: squircle;
       position: absolute;
-      top: calc(anchor(bottom) - 2.3vmax);
-      bottom: anchor(bottom);
-      left: anchor(left);
-      right: anchor(right);
       z-index: -1;
       transition:
         left 300ms ease,
@@ -57,8 +62,7 @@
       font-size: 1.3vmax;
       color: #000;
       transition: color 150ms ease-in-out;
-      font-family:  Helvetica, Arial, sans-serif;
-   
+      font-family: Helvetica, Arial, sans-serif;
 
       &:hover {
         anchor-name: --reference;
